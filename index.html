@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#123c3a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Latausmittari" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Latausmittari</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Sähköauto</p>
+          <h1>Latausmittari</h1>
+        </div>
+        <button class="icon-button" id="resetTotalButton" type="button" aria-label="Nollaa kokonaismaara">
+          <span aria-hidden="true">0</span>
+        </button>
+      </header>
+
+      <section class="summary" aria-label="Yhteenveto">
+        <div>
+          <span class="label">Yhteensä</span>
+          <strong id="totalKwh">0,00</strong>
+          <span class="unit">kWh</span>
+        </div>
+        <div>
+          <span class="label">Viimeisin</span>
+          <strong id="lastKwh">0,00</strong>
+          <span class="unit">kWh</span>
+        </div>
+      </section>
+
+      <section class="current-session" aria-label="Nykyinen lataus">
+        <div class="session-head">
+          <div>
+            <span class="label">Nykyinen lataus</span>
+            <strong id="sessionStatus">Ei aloitettu</strong>
+          </div>
+          <button class="secondary-button" id="clearSessionButton" type="button">Tyhjennä</button>
+        </div>
+
+        <div class="reading-grid">
+          <article class="reading-panel">
+            <span class="label">Alkulukema</span>
+            <strong id="startDisplay">-</strong>
+          </article>
+          <article class="reading-panel">
+            <span class="label">Loppulukema</span>
+            <strong id="endDisplay">-</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="capture" aria-label="Kuvanotto">
+        <div class="mode-tabs" role="tablist" aria-label="Lukeman tyyppi">
+          <button class="tab is-active" id="startMode" type="button" data-mode="start">Aloitus</button>
+          <button class="tab" id="endMode" type="button" data-mode="end">Lopetus</button>
+        </div>
+
+        <label class="camera-button" for="meterImage">
+          <span class="camera-icon" aria-hidden="true"></span>
+          <span>Ota kuva mittarista</span>
+        </label>
+        <input id="meterImage" type="file" accept="image/*" capture="environment" />
+
+        <div class="preview-wrap" id="previewWrap" hidden>
+          <canvas id="previewCanvas"></canvas>
+          <div class="rotate-actions" aria-label="Kuvan kaanto">
+            <button class="icon-button" id="rotateLeftButton" type="button" aria-label="Käännä vasemmalle">↺</button>
+            <button class="icon-button" id="rotateRightButton" type="button" aria-label="Käännä oikealle">↻</button>
+          </div>
+        </div>
+
+        <div class="recognition" id="recognitionPanel" hidden>
+          <div class="meter-input-row">
+            <label for="readingInput">Lukema</label>
+            <input id="readingInput" inputmode="decimal" autocomplete="off" placeholder="0,00" />
+          </div>
+          <div class="confidence-row">
+            <span id="ocrStatus">Valmis</span>
+            <span id="rotationBadge"></span>
+          </div>
+          <button class="primary-button" id="saveReadingButton" type="button">Tallenna lukema</button>
+        </div>
+      </section>
+
+      <section class="history-section" aria-label="Historia">
+        <div class="section-title">
+          <h2>Historia</h2>
+          <button class="secondary-button" id="clearHistoryButton" type="button">Poista</button>
+        </div>
+        <ol class="history-list" id="historyList"></ol>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
